@@ -1,7 +1,7 @@
 #
 # Do NOT modify or remove this copyright and license
 #
-# Copyright (c) 2014 - 2020 Seagate Technology LLC and/or its Affiliates, All Rights Reserved
+# Copyright (c) 2014 - 2026 Seagate Technology LLC and/or its Affiliates, All Rights Reserved
 #
 # This software is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -17,9 +17,9 @@ MAJOR=0
 #Change the Minor version when new features are added. 
 MINOR=2
 #Change the patch version when only bug fixes are made.
-PATCH=5
+PATCH=6
 
-
+UNAME := $(shell uname -s)
 UTIL_SRC_DIR=../../utils/src
 UTIL_DIR=../../src
 CXX ?= g++
@@ -50,8 +50,7 @@ ifeq ($(MACHINE), x86_64)
 
 endif
 
-OS := $(shell uname)
-ifeq ($(OS),Darwin)
+ifeq ($(UNAME),Darwin)
 # Run MacOS commands
 else
 LFLAGS += -lrt
@@ -61,7 +60,7 @@ endif
 #gcc 5.5 and up : -Wlogical-not-parentheses
 #    6.5 and up : -Wnull-dereference -Wduplicated-cond -Wshift-overflow=2
 ifeq ($(UNAME),Linux)
-	GCC_VERSION_STRING = $(shell $(CC) -dumpversion)
+	GCC_VERSION_STRING = $(shell $(CXX) -dumpfullversion)
 	GCC_VER = $(subst ., ,$(GCC_VERSION_STRING))
 	GCC_MAJOR = $(word 1,$(GCC_VER))
 	GCC_MINOR = $(word 2,$(GCC_VER))
