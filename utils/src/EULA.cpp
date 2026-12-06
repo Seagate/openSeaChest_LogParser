@@ -23,7 +23,21 @@
 // BR note: openSeaChest project released under Mozilla Public License Version 2.0 (01-Nov-2017)
 
 #include "EULA.h"
-
+//-----------------------------------------------------------------------------
+//
+//! \fn print_Text()
+//! \brief Prints a text string to standard output.
+//! 
+//! Writes the provided null - terminated string to `stdout` using `fputs()`.
+//! If the output stream is closed or encounters an error(such as a broken
+//!  pipe), the error condition is cleared silently to prevent repeated stream errors.
+//!   
+//!   \param text Pointer to the null - terminated string to print.
+//!   If `NULL`, no action is taken.
+//!   \note This function does not append a newline character.
+//!   \warning Output failures are intentionally ignored after clearing the
+//!   stream error state.
+//-----------------------------------------------------------------------------
 // All of the license text below is printed as plain text. It is never used as a printf format string,
 // so a '%' in the text can never be interpreted as a conversion specifier.
 static void print_Text(const char* text)
@@ -37,6 +51,16 @@ static void print_Text(const char* text)
         }
     }
 }
+//-----------------------------------------------------------------------------
+//
+//! \fn print_EULA_To_Screen()
+//! \brief Prints the EULA to the screen.
+//! 
+//! Writes the EULA text to `stdout` using `print_Text()`.
+//!   
+//!   \param showApacheLicense If non-zero, includes the Apache License section.
+//!   \param showZlibLicense If non-zero, includes the Zlib License section.
+//-----------------------------------------------------------------------------
 void print_EULA_To_Screen(int showApacheLicense, int showZlibLicense)
 {
     print_Text("BINARIES and SOURCE CODE files of the openSeaChest open source project have\n");
@@ -423,6 +447,13 @@ void print_EULA_To_Screen(int showApacheLicense, int showZlibLicense)
     return;
 }
 
+//-----------------------------------------------------------------------------
+//!
+//!    \fn print_Open_Source_Licenses()
+//!    \brief Prints the open source licenses to the screen.
+//!    \param showApacheLicense If non-zero, includes the Apache License section.
+//!    \param showZlibLicense If non-zero, includes the Zlib License section.
+//-----------------------------------------------------------------------------
 void print_Open_Source_Licenses(int showApacheLicense, int showZlibLicense)
 {
 #if defined(_WIN32)
@@ -445,7 +476,10 @@ void print_Open_Source_Licenses(int showApacheLicense, int showZlibLicense)
 	print_LibJson_Licenses();
     return;
 }
-
+//-----------------------------------------------------------------------------
+//!    \fn print_GNU_LGPL_License()
+//!    \brief Prints the GNU Lesser General Public License to the screen.
+//-----------------------------------------------------------------------------
 void print_GNU_LGPL_License()
 {
     print_Text("GNU LESSER GENERAL PUBLIC LICENSE\n\n");
@@ -603,6 +637,11 @@ void print_GNU_LGPL_License()
     print_Text("authorization for you to choose that version for the Library.\n\n");
     return;
 }
+
+//-----------------------------------------------------------------------------
+//!    \fn print_Apache_2_0_License()
+//!    \brief Prints the Apache 2.0 License to the screen.
+//-----------------------------------------------------------------------------
 
 void print_Apache_2_0_License()
 {
@@ -798,6 +837,11 @@ void print_Apache_2_0_License()
     return;
 }
 
+//-----------------------------------------------------------------------------
+//!    \fn print_Zlib_License()
+//!    \brief Prints the Zlib License to the screen.
+//-----------------------------------------------------------------------------
+
 void print_Zlib_License()
 {
     print_Text("zlib.h -- interface of the 'zlib' general purpose compression library version\n");
@@ -827,6 +871,11 @@ void print_Zlib_License()
     print_Text("madler@alumni.caltech.edu\n\n");
     return;
 }
+
+//-----------------------------------------------------------------------------
+//!    \fn print_Win_Getopt_Licenses()
+//!    \brief Prints the Win Getopt Licenses to the screen.
+//-----------------------------------------------------------------------------
 
 void print_Win_Getopt_Licenses()
 {
@@ -888,6 +937,10 @@ void print_Win_Getopt_Licenses()
     return;
 }
 
+//-----------------------------------------------------------------------------
+//!    \fn print_LibJson_Licenses()
+//!    \brief Prints the LibJson Licenses to the screen.
+//-----------------------------------------------------------------------------
 void print_LibJson_Licenses()
 {
     print_Text("===========================================================================\n");
