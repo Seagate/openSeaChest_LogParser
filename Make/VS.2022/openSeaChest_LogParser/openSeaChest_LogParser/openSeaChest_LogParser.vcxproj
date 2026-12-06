@@ -612,8 +612,6 @@
     <ClCompile Include="..\..\..\..\utils\src\EULA.cpp" />
     <ClCompile Include="..\..\..\..\utils\src\parser_print_util_options.cpp" />
     <ClCompile Include="..\..\..\..\utils\src\seachest_parser_util_options.cpp" />
-    <ClCompile Include="opensea-parser\src\Seagate\CAta_Farm_Log.cpp" />
-    <ClCompile Include="opensea-parser\src\Seagate\Farm_Common.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\utils\include\EULA.h" />

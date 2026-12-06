@@ -27,12 +27,6 @@
     <ClCompile Include="..\..\..\..\utils\src\parser_print_util_options.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="opensea-parser\src\Seagate\Farm_Common.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="opensea-parser\src\Seagate\CAta_Farm_Log.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\utils\include\EULA.h">
