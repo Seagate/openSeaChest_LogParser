@@ -116,14 +116,14 @@ int32_t main(int argc, char *argv[])
     int32_t optionIndex = 0;
     constexpr size_t MAX_INPUT_DATA_SIZE = 99000; // Example bound
 
-    struct option longopts[] = {
+    static struct option longopts[] =
+    {
         //common command line options
         HELP_LONG_OPT,
         VERSION_LONG_OPT,
         VERBOSE_LONG_OPT,
         LICENSE_LONG_OPT,
         ECHO_COMMAND_LINE_LONG_OPT,
-        SHOW_STATUS_BITS_OPT,
         //tool specific options go here
         INPUT_LOG_LONG_OPT,
         INPUT_LOG_TYPE_LONG_OPT,
@@ -134,9 +134,9 @@ int32_t main(int argc, char *argv[])
         SHOW_STATUS_BITS_OPT,                               // option for FARM only
         SHOW_ALL_HEAD_DATA_OPT,                             // option for FARM only to show all the head data and Filling with NULL
         SHOW_STATIC_DATA_OPT,                               // option for FARM only to print all data statically 
-        LONG_OPT_TERMINATOR
+        LONG_OPT_TERMINATOR,
     };
-
+    
     g_verbosity = eVerbosityLevels::VERBOSITY_DEFAULT;
 
     atexit(print_Final_newline);
@@ -174,7 +174,7 @@ int32_t main(int argc, char *argv[])
         {
         case 0:
             //parse long options that have no short option and required arguments here
-            if (optarg != nullptr && strncmp(longopts[optionIndex].name, INPUT_LOG_LONG_OPT_STRING, strlen(longopts[optionIndex].name)) == 0)
+            if (optarg != nullptr && strcmp(longopts[optionIndex].name, INPUT_LOG_LONG_OPT_STRING) == 0)
             {
                 if (strstr(optarg, "fromPipe"))
                 {
@@ -399,9 +399,26 @@ int32_t main(int argc, char *argv[])
             SHOW_VERSION_FLAG = true;
             break;
         case VERBOSE_SHORT_OPT: //verbose
-            if (optarg != NULL)
+            if (optarg != nullptr)
             {
-                g_verbosity = static_cast<eVerbosityLevels>(atoi(optarg));
+                char* endPtr = nullptr;
+                errno = 0;
+
+                long verbosity = strtol(optarg, &endPtr, 10);
+
+                if (errno == ERANGE ||
+                    endPtr == optarg ||
+                    *endPtr != '\0' ||
+                    verbosity < static_cast<long>(eVerbosityLevels::VERBOSITY_QUIET) ||
+                    verbosity >= static_cast<long>(eVerbosityLevels::VERBOSITY_MAX))
+                {
+                    // Handle invalid verbosity level
+                    g_verbosity = eVerbosityLevels::VERBOSITY_QUIET;
+                }
+                else
+                {
+                    g_verbosity = static_cast<eVerbosityLevels>(verbosity);
+                }
             }
             break;
         case '?': //unknown option
@@ -998,9 +1015,9 @@ static void UtilityHeader(JSONNODE *masterData)
     }
 	// get current Time and Date 
     char timeCString[64];
-    const char * constTimeCString = &timeCString[0];
-	time_t pCurrentTime = time(NULL);
-    struct tm localTimeBuffer;
+    const char * constTimeCString = timeCString;
+	time_t pCurrentTime = time(nullptr);
+    struct tm localTimeBuffer {};
     memset(&localTimeBuffer, 0, sizeof(struct tm));
 	strftime(timeCString, 64, "%m-%d-%Y__%H:%M:%S", get_Localtime(&pCurrentTime, &localTimeBuffer));
 	JSONNODE *toolHeader = json_new(JSON_NODE);
