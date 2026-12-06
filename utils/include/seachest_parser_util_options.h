@@ -57,7 +57,7 @@ enum class eUtilExitCodes
 	bool INPUT_LOG_FROM_PIPE_FLAG = false;\
 	std::string INPUT_LOG_FILE_NAME;
 #define INPUT_LOG_LONG_OPT_STRING "inputLog"
-#define INPUT_LOG_LONG_OPT { INPUT_LOG_LONG_OPT_STRING, required_argument, NULL, 0}
+#define INPUT_LOG_LONG_OPT { INPUT_LOG_LONG_OPT_STRING, required_argument, nullptr, 0}
 	void print_Input_Log_Help(bool shortHelp);
 
 //Log Parser Output flag
@@ -67,12 +67,12 @@ enum class eUtilExitCodes
 	bool OUTPUT_LOG_FILE_FLAG = false; \
 	std::string OUTPUT_LOG_FILE_NAME;
 #define OUTPUT_LOG_LONG_OPT_STRING "outputLog"
-#define OUTPUT_LOG_LONG_OPT { OUTPUT_LOG_LONG_OPT_STRING, required_argument, NULL, 0 }
+#define OUTPUT_LOG_LONG_OPT { OUTPUT_LOG_LONG_OPT_STRING, required_argument, nullptr, 0 }
 
 #define INPUT_LOG_FILE_FOUND_FLAG eUtilExitCodes
 #define INPUT_LOG_FILE_FOUND_VAR eUtilExitCodes INPUT_LOG_FILE_FOUND_FLAG = eUtilExitCodes::UTIL_EXIT_NO_ERROR;
 #define INPUT_LOG_FILE_FOUND_LONG_OPT_STRING "logFound"
-#define INPUT_LOG_FILE_FOUND_LONG_OPT { INPUT_LOG_FILE_FOUND_LONG_OPT_STRING, required_argument, NULL, 0}
+#define INPUT_LOG_FILE_FOUND_LONG_OPT { INPUT_LOG_FILE_FOUND_LONG_OPT_STRING, required_argument, nullptr, 0}
 
 	// defines for the printing of the logs in the help file
 #define LOG_NAME_PRINT_STRING_FARM_LOG                          "farmLog"
@@ -127,7 +127,7 @@ enum class eUtilExitCodes
 #define INPUT_LOG_TYPE_FLAG eLogTypes
 #define INPUT_LOG_TYPE_VAR eLogTypes INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_UNKNOWN;
 #define INPUT_LOG_TYPE_LONG_OPT_STRING "logType"
-#define INPUT_LOG_TYPE_LONG_OPT { INPUT_LOG_TYPE_LONG_OPT_STRING, required_argument, NULL, 0}
+#define INPUT_LOG_TYPE_LONG_OPT { INPUT_LOG_TYPE_LONG_OPT_STRING, required_argument, nullptr, 0}
 
 
 // output file types
@@ -142,7 +142,7 @@ enum class eUtilExitCodes
 #define OUTPUT_LOG_PRINT_FLAG ePrintTypes
 #define OUTPUT_LOG_PRINT_VAR ePrintTypes OUTPUT_LOG_PRINT_FLAG = ePrintTypes::LOG_PRINT_JSON;
 #define OUTPUT_LOG_PRINT_LONG_OPT_STRING "printType"
-#define OUTPUT_LOG_PRINT_LONG_OPT { OUTPUT_LOG_PRINT_LONG_OPT_STRING, required_argument, NULL, 0 }
+#define OUTPUT_LOG_PRINT_LONG_OPT { OUTPUT_LOG_PRINT_LONG_OPT_STRING, required_argument, nullptr, 0 }
 
 
 //standard utility options
@@ -151,29 +151,29 @@ enum class eUtilExitCodes
 #define SHOW_HELP_VAR bool SHOW_HELP_FLAG = false;
 #define HELP_SHORT_OPT 'h'
 #define HELP_LONG_OPT_STRING "help"
-#define HELP_LONG_OPT { HELP_LONG_OPT_STRING, no_argument, NULL, HELP_SHORT_OPT }
+#define HELP_LONG_OPT { HELP_LONG_OPT_STRING, no_argument, nullptr, HELP_SHORT_OPT }
 
 #define SHOW_VERSION_FLAG showVersion
 #define SHOW_VERSION_VAR bool SHOW_VERSION_FLAG = false;
 #define VERSION_SHORT_OPT 'V'
 #define VERSION_LONG_OPT_STRING "version"
-#define VERSION_LONG_OPT { VERSION_LONG_OPT_STRING, no_argument, NULL, VERSION_SHORT_OPT }
+#define VERSION_LONG_OPT { VERSION_LONG_OPT_STRING, no_argument, nullptr, VERSION_SHORT_OPT }
 
 #define VERBOSE_SHORT_OPT 'v'
 #define VERBOSE_LONG_OPT_STRING "verbose"
-#define VERBOSE_LONG_OPT { VERBOSE_LONG_OPT_STRING, required_argument, NULL, VERBOSE_SHORT_OPT }
+#define VERBOSE_LONG_OPT { VERBOSE_LONG_OPT_STRING, required_argument, nullptr, VERBOSE_SHORT_OPT }
 
 #define OUTPUTPATH_FLAG outputPathPtr
 #define OUTPUTPATH_VAR char *OUTPUTPATH_FLAG = NULL;
 
 #define PATH_LONG_OPT_STRING "outputPath"
-#define OUTPUTPATH_LONG_OPT { PATH_LONG_OPT_STRING, required_argument, NULL, 0}
+#define OUTPUTPATH_LONG_OPT { PATH_LONG_OPT_STRING, required_argument, nullptr, 0}
 
 #define OUTPUTLOG_FLAG outputFilePtr
 #define OUTPUTLOG_VAR char *OUTPUTLOG_FLAG = NULL;
 
 #define OUTPUTLOG_LONG_OPT_STRING "outputLog"
-#define OUTPUTLOG_LONG_OPT { OUTPUTLOG_LONG_OPT_STRING, required_argument, NULL, 0}
+#define OUTPUTLOG_LONG_OPT { OUTPUTLOG_LONG_OPT_STRING, required_argument, nullptr, 0}
 
 #define LICENSE_FLAG showLicense
 #define LICENSE_VAR getOptBool LICENSE_FLAG = goFalse;
@@ -189,49 +189,49 @@ enum class eUtilExitCodes
 #define PROGRESS_VAR char *PROGRESS_CHAR = NULL;
 #define PROGRESS_SHORT_OPT '%'
 #define PROGRESS_LONG_OPT_STRING "progress"
-#define PROGRESS_LONG_OPT { PROGRESS_LONG_OPT_STRING, required_argument, NULL, PROGRESS_SHORT_OPT }
+#define PROGRESS_LONG_OPT { PROGRESS_LONG_OPT_STRING, required_argument, nullptr, PROGRESS_SHORT_OPT }
 
 //time related flags
 #define HOURS_TIME_FLAG timeHours
 #define HOURS_TIME_VAR \
 uint8_t HOURS_TIME_FLAG = 0;
 #define HOURS_TIME_LONG_OPT_STRING "hours"
-#define HOURS_TIME_LONG_OPT { HOURS_TIME_LONG_OPT_STRING, required_argument, NULL, 0 }
+#define HOURS_TIME_LONG_OPT { HOURS_TIME_LONG_OPT_STRING, required_argument, nullptr, 0 }
 
 #define MINUTES_TIME_FLAG timeMinutes
 #define MINUTES_TIME_VAR \
 uint16_t MINUTES_TIME_FLAG = 0;
 #define MINUTES_TIME_LONG_OPT_STRING "minutes"
-#define MINUTES_TIME_LONG_OPT { MINUTES_TIME_LONG_OPT_STRING, required_argument, NULL , 0 }
+#define MINUTES_TIME_LONG_OPT { MINUTES_TIME_LONG_OPT_STRING, required_argument, nullptr , 0 }
 
 #define SECONDS_TIME_FLAG timeSeconds
 #define SECONDS_TIME_VAR \
 uint32_t SECONDS_TIME_FLAG = 0;
 #define SECONDS_TIME_LONG_OPT_STRING "seconds"
-#define SECONDS_TIME_LONG_OPT { SECONDS_TIME_LONG_OPT_STRING, required_argument, NULL, 0 }
+#define SECONDS_TIME_LONG_OPT { SECONDS_TIME_LONG_OPT_STRING, required_argument, nullptr, 0 }
 
 // show the status bits from the FARM log only
 #define SHOW_STATUS_BIT_FLAG showStatusBits
 #define SHOW_STATUS_BIT_VAR bool SHOW_STATUS_BIT_FLAG = false;
 #define SHOW_STATUS_BITS_OPT_STRING "showStatusBits"
-#define SHOW_STATUS_BITS_OPT { SHOW_STATUS_BITS_OPT_STRING , no_argument, NULL, goTrue }
+#define SHOW_STATUS_BITS_OPT { SHOW_STATUS_BITS_OPT_STRING , no_argument, nullptr, goTrue }
 
 // show full head info in the FARM log only if not populated show NULL 
 #define SHOW_ALL_HEAD_DATA_FLAG showAllHeadData
 #define SHOW_ALL_HEAD_DATA_VAR getOptBool SHOW_ALL_HEAD_DATA_FLAG = goFalse;
 #define SHOW_ALL_HEAD_DATA_OPT_STRING "showAllHeadData"
 #define SHOW_ALL_HEAD_DATA_PRINT_STRING "showAllHeadData"
-#define SHOW_ALL_HEAD_DATA_OPT { SHOW_ALL_HEAD_DATA_OPT_STRING , no_argument, NULL, goTrue }
+#define SHOW_ALL_HEAD_DATA_OPT { SHOW_ALL_HEAD_DATA_OPT_STRING , no_argument, nullptr, goTrue }
 
 // force the parser to be static and print out the same information all the time. aka no arrays and no data created arrays
 #define SHOW_STATIC_DATA_FLAG showStatic
 #define SHOW_STATIC_DATA_VAR getOptBool SHOW_STATIC_DATA_FLAG = goFalse;
 #define SHOW_STATIC_DATA_OPT_STRING "showStatic"
 #define SHOW_STATIC_DATA_PRINT_STRING "showStatic"
-#define SHOW_STATIC_DATA_OPT { SHOW_STATIC_DATA_OPT_STRING , no_argument, NULL, goTrue }
+#define SHOW_STATIC_DATA_OPT { SHOW_STATIC_DATA_OPT_STRING , no_argument, nullptr, goTrue }
 
 
-#define LONG_OPT_TERMINATOR { NULL, 0, NULL, 0 }
+#define LONG_OPT_TERMINATOR { nullptr, 0, nullptr, 0 }
 
 // Scsi Log pages defined for print out
 #define SCSI_LOG_PAGES_APPLICATION_CLIENT                       "Application Client"
