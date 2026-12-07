@@ -18,6 +18,7 @@
 // \brief This file defines the functions and macros to make building a utility easier.
 
 #include "seachest_parser_util_options.h"
+#include <array>
 
 // ---------------------------------------------------------------------------- -
 //
@@ -39,10 +40,10 @@ void seachest_utility_Info(const std::string & utilityName, const std::string & 
     eArchitecture architecture = get_Compiled_Architecture();
     time_t g_curTime = time(NULL);
     struct tm timeStruct;
-    char timeCString[64] = { 0 };
-    char timeBuffer[CURRENT_TIME_STRING_LENGTH] = { 0 };
+    std::array<char, 64> timeCString{};
+    std::array<char, CURRENT_TIME_STRING_LENGTH> timeBuffer{};
     memset(&timeStruct, 0, sizeof(struct tm));
-    const char *currentTimeStr = get_Current_Time_String(&g_curTime, timeBuffer, CURRENT_TIME_STRING_LENGTH);
+    const char *currentTimeStr = get_Current_Time_String(&g_curTime, timeBuffer.data(), timeBuffer.size());
 
     std::cout << "===============================================================================\n";
     std::cout << " " << utilityName << " - Seagate drive utilities\n";
@@ -54,7 +55,7 @@ void seachest_utility_Info(const std::string & utilityName, const std::string & 
     std::cout << " Build Date: " << __DATE__ << "\n";
     std::cout << " Today: " << (currentTimeStr != nullptr ? currentTimeStr : "") << "\n";
     std::cout << "===============================================================================\n" << std::flush;
-    strftime(timeCString, 64, " %Y-%m-%d__%H_%M_%S", get_Localtime(&g_curTime, &timeStruct));
+    strftime(timeCString.data(), timeCString.size(), " %Y-%m-%d__%H_%M_%S", get_Localtime(&g_curTime, &timeStruct));
 }
 //-----------------------------------------------------------------------------
 //
@@ -114,14 +115,15 @@ void Short_Utility_Failure_Usage(const std::string & util_name)
 //-----------------------------------------------------------------------------
 void utility_Full_Version_Info(const std::string & utilityName, const std::string & buildVersion, const std::string & openseaVersion)
 {
-    char osNameCstring[OS_NAME_SIZE] = { 0 };
+    std::array<char, OS_NAME_SIZE> osNameCstring{};
     OSVersionNumber osversionnumber;
     eCompiler compilerUsed = eCompiler::OPENSEA_COMPILER_UNKNOWN;
     compilerVersion compilerVersionInfo;
     memset(&osversionnumber, 0, sizeof(OSVersionNumber));
     memset(&compilerVersionInfo, 0, sizeof(compilerVersion));
     get_Compiler_Info(&compilerUsed, &compilerVersionInfo);
-    get_Operating_System_Version_And_Name(&osversionnumber, osNameCstring);
+    get_Operating_System_Version_And_Name(&osversionnumber, osNameCstring.data());
+    osNameCstring.back() = '\0';                                            // always terminated, even if the OS name filled the buffer
 
     std::cout << "Version Info for " << utilityName << ":\n";
     std::cout << "\tUtility Version: " << buildVersion << "\n";
@@ -145,7 +147,7 @@ void utility_Full_Version_Info(const std::string & utilityName, const std::strin
     std::cout << "\n\tOperating System Version: " << std::flush;
     print_OS_Version(&osversionnumber);
     fflush(stdout);
-    std::cout << "\n\tOperating System Name: " << osNameCstring << "\n" << std::flush;
+    std::cout << "\n\tOperating System Name: " << osNameCstring.data() << "\n" << std::flush;
 }
 //-----------------------------------------------------------------------------
 //

@@ -221,7 +221,7 @@ int32_t main(int argc, char *argv[])
 				INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_FARM;
 			}
 #else
-            else if (optarg != nullptr && strncmp(longopts[optionIndex].name, INPUT_LOG_TYPE_LONG_OPT_STRING, strlen(longopts[optionIndex].name)) == 0)
+            else if (optarg != nullptr && strcmp(longopts[optionIndex].name, INPUT_LOG_TYPE_LONG_OPT_STRING) == 0)
             {
                 convert_String_To_Upper_Case(optarg);
 #if defined (INCLUDE_FARM_LOG)
@@ -232,80 +232,80 @@ int32_t main(int argc, char *argv[])
                 }
 #endif
 #if defined (INCLUDE_DEVICE_STATISTICS_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_DEVICE_STATISTICS_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_DEVICE_STATISTICS_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_DEVICE_STATISTICS, strnlen(optarg, sizeof(LOG_TYPE_STRING_DEVICE_STATISTICS))) == 0)
+                if (strcmp(optarg, LOG_TYPE_STRING_DEVICE_STATISTICS_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_DEVICE_STATISTICS) == 0)
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_DEVICE_STATISTICS_LOG;
                 }
 #endif
 #if defined (INCLUDE_EXT_COMPREHENSIVE_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_EXT_COMPREHENSIVE_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_EXT_COMPREHENSIVE_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_EXT_COMPREHENSIVE,strnlen(optarg,sizeof(LOG_TYPE_STRING_EXT_COMPREHENSIVE))) == 0)
+                if (strcmp(optarg, LOG_TYPE_STRING_EXT_COMPREHENSIVE_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_EXT_COMPREHENSIVE) == 0)
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_EXT_COMPREHENSIVE_LOG;
                 }
 #endif
 #if defined (INCLUDE_COMMON_EXT_DST_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_EXT_DST_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_EXT_DST_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_EXT_DST, strnlen(optarg, sizeof(LOG_TYPE_STRING_EXT_DST))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_DST_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_DST_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_DST, strnlen(optarg, sizeof(LOG_TYPE_STRING_DST))) == 0 )
+                if (strcmp(optarg, LOG_TYPE_STRING_EXT_DST_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_EXT_DST) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_DST_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_DST) == 0 )
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_EXT_DST_LOG;
                 }
 #endif
 
 #if defined (INCLUDE_IDENTIFY_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_IDENTIFY_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_IDENTIFY_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_IDENTIFY, strnlen(optarg, sizeof(LOG_TYPE_STRING_IDENTIFY))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_IDENT, strnlen(optarg, sizeof(LOG_TYPE_STRING_IDENT))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_IDENT_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_IDENT_LOG))) == 0 )
+                if (strcmp(optarg, LOG_TYPE_STRING_IDENTIFY_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_IDENTIFY) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_IDENT) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_IDENT_LOG) == 0 )
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_IDENTIFY_LOG;
                 }
 #endif
 #if defined (INCLUDE_IDENTIFY_DEVICE_DATA_LOG)
-				if (strncmp(optarg, LOG_TYPE_STRING_IDENTIFY_DEVICE_DATA_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_IDENTIFY_DEVICE_DATA_LOG))) == 0)
+				if (strcmp(optarg, LOG_TYPE_STRING_IDENTIFY_DEVICE_DATA_LOG) == 0)
 				{
 					INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_IDENTIFY_DEVICE_DATA;
 				}
 #endif
 #if defined (INCLUDE_SCT_TEMP_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_SCT_TEMP_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_SCT_TEMP_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SCT_TEMP, strnlen(optarg, sizeof(LOG_TYPE_STRING_SCT_TEMP))) == 0 )
+                if (strcmp(optarg, LOG_TYPE_STRING_SCT_TEMP_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SCT_TEMP) == 0 )
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_SCT_TEMP_LOG;
                 }
 #endif
 
-#if defined (INCLUDE_POWER_CONDITION_LOG)
-				if (strncmp(optarg, LOG_TYPE_STRING_POWER_CONDITION_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_POWER_CONDITION_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_POWER_CONDITION, strnlen(optarg, sizeof(LOG_TYPE_STRING_POWER_CONDITION))) == 0 )
+#if defined (INCLUDE_POWER_CONDITION_LOG)S
+				if (strcmp(optarg, LOG_TYPE_STRING_POWER_CONDITION_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_POWER_CONDITION) == 0 )
 				{
 					INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_POWER_CONDITION_LOG;
 				}
 #endif
 #if defined (INCLUDE_NCQ_CMD_ERROR_LOG)
-                if (strncmp(optarg, LOG_TYPE_STRING_NCQ_COMMAND_ERROR_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_NCQ_COMMAND_ERROR_LOG))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_NCQ_COMMAND_ERROR, strnlen(optarg, sizeof(LOG_TYPE_STRING_NCQ_COMMAND_ERROR))) == 0 )
+                if (strcmp(optarg, LOG_TYPE_STRING_NCQ_COMMAND_ERROR_LOG) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_NCQ_COMMAND_ERROR) == 0 )
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_NCQ_CMD_ERROR_LOG;
                 }
 #endif
 #if defined (INCLUDE_SCSI_LOG_PAGES)
-				if (strncmp(optarg, LOG_TYPE_STRING_SCSI_LOG_PAGES, strnlen(optarg, sizeof(LOG_TYPE_STRING_SCSI_LOG_PAGES))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_LOG_PAGES, strnlen(optarg, sizeof(LOG_TYPE_STRING_LOG_PAGES))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SAS_LOG_PAGES, strnlen(optarg, sizeof(LOG_TYPE_STRING_SAS_LOG_PAGES))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SAS, strnlen(optarg, sizeof(LOG_TYPE_STRING_SAS))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SCSI, strnlen(optarg, sizeof(LOG_TYPE_STRING_SCSI))) == 0 )
+				if (strcmp(optarg, LOG_TYPE_STRING_SCSI_LOG_PAGES) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_LOG_PAGES) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SAS_LOG_PAGES) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SAS) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SCSI) == 0 )
 				{
 					INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_SCSI_LOG_PAGES;
 				}
 #endif
-                if (strncmp(optarg, LOG_TYPE_STRING_LOG_DIRECTORY, strnlen(optarg, sizeof(LOG_TYPE_STRING_LOG_DIRECTORY))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SMART_DIRECTORY, strnlen(optarg, sizeof(LOG_TYPE_STRING_SMART_DIRECTORY))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SMART_DIR, strnlen(optarg, sizeof(LOG_TYPE_STRING_SMART_DIR))) == 0 ||
-                    strncmp(optarg, LOG_TYPE_STRING_SMART_DIR_LOG, strnlen(optarg, sizeof(LOG_TYPE_STRING_SMART_DIR_LOG))) == 0 )
+                if (strcmp(optarg, LOG_TYPE_STRING_LOG_DIRECTORY) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SMART_DIRECTORY) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SMART_DIR) == 0 ||
+                    strcmp(optarg, LOG_TYPE_STRING_SMART_DIR_LOG) == 0 )
                 {
                     INPUT_LOG_TYPE_FLAG = eLogTypes::LOG_TYPE_SMART_DIRECTORY;
                 }
@@ -358,17 +358,17 @@ int32_t main(int argc, char *argv[])
             }
             break;
         case 1:
-            if (strncmp(longopts[optionIndex].name, SHOW_STATUS_BITS_OPT_STRING, strlen(longopts[optionIndex].name)) == 0)
+            if (strcmp(longopts[optionIndex].name, SHOW_STATUS_BITS_OPT_STRING) == 0)
             {
                 SHOW_STATUS_BIT_FLAG = true;
             }
-            if (strncmp(longopts[optionIndex].name, SHOW_ALL_HEAD_DATA_OPT_STRING, strlen(longopts[optionIndex].name)) == 0)
+            if (strcmp(longopts[optionIndex].name, SHOW_ALL_HEAD_DATA_OPT_STRING) == 0)
             {
                 SHOW_ALL_HEAD_DATA_FLAG = true;
                 g_parseNULL = true;
             }
             // setting the flag for static print information for the FARM
-            if (strncmp(longopts[optionIndex].name, SHOW_STATIC_DATA_OPT_STRING, strlen(longopts[optionIndex].name)) == 0)
+            if (strcmp(longopts[optionIndex].name, SHOW_STATIC_DATA_OPT_STRING) == 0)
             {
                 SHOW_STATIC_DATA_FLAG = true;
             }
