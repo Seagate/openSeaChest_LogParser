@@ -42,16 +42,18 @@ void seachest_utility_Info(const std::string & utilityName, const std::string & 
     char timeCString[64] = { 0 };
     char timeBuffer[CURRENT_TIME_STRING_LENGTH] = { 0 };
     memset(&timeStruct, 0, sizeof(struct tm));
+    const char *currentTimeStr = get_Current_Time_String(&g_curTime, timeBuffer, CURRENT_TIME_STRING_LENGTH);
 
-    printf("===============================================================================\n");
-    printf(" %s - Seagate drive utilities\n", utilityName.c_str());
-    printf(" Copyright (c) 2018-2026 Seagate Technology LLC and/or its Affiliates\n");
-    printf(" %s Version: %s-%s ", utilityName.c_str(), buildVersion.c_str(), openseaVersion.c_str());
+    std::cout << "===============================================================================\n";
+    std::cout << " " << utilityName << " - Seagate drive utilities\n";
+    std::cout << " Copyright (c) 2018-2026 Seagate Technology LLC and/or its Affiliates\n";
+    std::cout << " " << utilityName << " Version: " << buildVersion << "-" << openseaVersion << " " << std::flush;
     print_Architecture(architecture);
-    printf("\n");
-    printf(" Build Date: %s\n", __DATE__);
-    printf(" Today: %s\n", get_Current_Time_String(&g_curTime, timeBuffer, CURRENT_TIME_STRING_LENGTH));
-    printf("===============================================================================\n");
+    fflush(stdout);
+    std::cout << "\n";
+    std::cout << " Build Date: " << __DATE__ << "\n";
+    std::cout << " Today: " << (currentTimeStr != nullptr ? currentTimeStr : "") << "\n";
+    std::cout << "===============================================================================\n" << std::flush;
     strftime(timeCString, 64, " %Y-%m-%d__%H_%M_%S", get_Localtime(&g_curTime, &timeStruct));
 }
 //-----------------------------------------------------------------------------
@@ -70,29 +72,29 @@ void seachest_utility_Info(const std::string & utilityName, const std::string & 
 void Short_Utility_Failure_Usage(const std::string & util_name)
 {
     //everything needs a help option right?
-    printf("Usage\n");
-    printf("=====\n");
-    printf("\t %s {arguments} {options}\n\n", util_name.c_str());
+    std::cout << "Usage\n";
+    std::cout << "=====\n";
+    std::cout << "\t " << util_name << " {arguments} {options}\n\n";
 
-    printf("Examples\n");
-    printf("========\n");
+    std::cout << "Examples\n";
+    std::cout << "========\n";
     //example usage
 #if defined BUILD_FARM_ONLY || defined BUILD_SM2_ONLY || defined BUILD_UDS_ONLY || defined BUILD_TELEMETRY_NVME_ONLY
-    printf("\t%s --inputLog <filename> --printType json --outputLog <filename>\n", util_name.c_str());
-    printf("\t%s --inputLog <filename> --printType json --outputLog <filename> --showStatic\n", util_name.c_str());
-    printf("\t%s --inputLog <filename> --printType json --outputLog <filename> --showAllHeadData\n", util_name.c_str());
-    printf("\t%s --inputLog <filename> --printType json --outputLog <filename> --showStatic --showAllHeadData\n", util_name.c_str());
+    std::cout << "\t" << util_name << " --inputLog <filename> --printType json --outputLog <filename>\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --printType json --outputLog <filename> --showStatic\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --printType json --outputLog <filename> --showAllHeadData\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --printType json --outputLog <filename> --showStatic --showAllHeadData\n";
 #else
-    printf("\t%s --inputLog <filename> --logType %s --printType json --outputLog <filename>\n", util_name.c_str(), LOG_TYPE_STRING_FARM);
-    printf("\t%s --inputLog <filename> --logType %s --printType csv --outputLog <filename>\n", util_name.c_str(), LOG_TYPE_STRING_FARM);
-    printf("\t%s --inputLog <filename> --logType %s --printType flatcsv --outputLog <filename>\n", util_name.c_str(), LOG_TYPE_STRING_FARM);
-    printf("\t%s --inputLog <filename> --logType deviceStatisticsLog --printType csv --outputLog <filename>\n", util_name.c_str());
-    printf("\t%s --inputLog <filename> --logType identifyLog --printType json --outputLog <filename>\n", util_name.c_str());
+    std::cout << "\t" << util_name << " --inputLog <filename> --logType " << LOG_TYPE_STRING_FARM << " --printType json --outputLog <filename>\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --logType " << LOG_TYPE_STRING_FARM << " --printType csv --outputLog <filename>\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --logType " << LOG_TYPE_STRING_FARM << " --printType flatcsv --outputLog <filename>\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --logType deviceStatisticsLog --printType csv --outputLog <filename>\n";
+    std::cout << "\t" << util_name << " --inputLog <filename> --logType identifyLog --printType json --outputLog <filename>\n";
 #endif
-    printf("\n");
+    std::cout << "\n";
     //return codes
-    printf("Return Codes\n");
-    printf("============\n");
+    std::cout << "Return Codes\n";
+    std::cout << "============\n";
     print_SeaChest_Util_Exit_Codes();
 }
 //-----------------------------------------------------------------------------
@@ -121,23 +123,29 @@ void utility_Full_Version_Info(const std::string & utilityName, const std::strin
     get_Compiler_Info(&compilerUsed, &compilerVersionInfo);
     get_Operating_System_Version_And_Name(&osversionnumber, osNameCstring);
 
-    printf("Version Info for %s:\n", utilityName.c_str());
-    printf("\tUtility Version: %s\n", buildVersion.c_str());
-    printf("\tLibrary Version: %s\n", openseaVersion.c_str());
-    printf("\tBuild Date: %s\n", __DATE__);
-    printf("\tCompiled Architecture: ");
+    std::cout << "Version Info for " << utilityName << ":\n";
+    std::cout << "\tUtility Version: " << buildVersion << "\n";
+    std::cout << "\tLibrary Version: " << openseaVersion << "\n";
+    std::cout << "\tBuild Date: " << __DATE__ << "\n";
+    std::cout << "\tCompiled Architecture: " << std::flush;
     print_Architecture(get_Compiled_Architecture());
-    printf("\n\tDetected Endianness: ");
+    fflush(stdout);
+    std::cout << "\n\tDetected Endianness: " << std::flush;
     print_Endianness(get_Compiled_Endianness(), false);
-    printf("\n\tCompiler Used: ");
+    fflush(stdout);
+    std::cout << "\n\tCompiler Used: " << std::flush;
     print_Compiler(compilerUsed);
-    printf("\n\tCompiler Version: ");
+    fflush(stdout);
+    std::cout << "\n\tCompiler Version: " << std::flush;
     print_Compiler_Version_Info(&compilerVersionInfo);
-    printf("\n\tOperating System Type: ");
+    fflush(stdout);
+    std::cout << "\n\tOperating System Type: " << std::flush;
     print_OS_Type(osversionnumber.osVersioningIdentifier);
-    printf("\n\tOperating System Version: ");
+    fflush(stdout);
+    std::cout << "\n\tOperating System Version: " << std::flush;
     print_OS_Version(&osversionnumber);
-    printf("\n\tOperating System Name: %s\n", osNameCstring);
+    fflush(stdout);
+    std::cout << "\n\tOperating System Name: " << osNameCstring << "\n" << std::flush;
 }
 //-----------------------------------------------------------------------------
 //
@@ -156,7 +164,7 @@ void print_Final_newline(void)
 {
     if (eVerbosityLevels::VERBOSITY_QUIET < g_verbosity)
     {
-        printf("\n");
+        std::cout << "\n" << std::flush;
     }
 }
 //-----------------------------------------------------------------------------
@@ -173,26 +181,25 @@ void print_Final_newline(void)
 //-----------------------------------------------------------------------------
 void print_SeaChest_Util_Exit_Codes(void)
 {
-    printf("\tGeneric/Common error codes\n");
-    printf("\t%d = No Error Found\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_NO_ERROR));
-    printf("\t%d = Error in command line options\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_ERROR_IN_COMMAND_LINE));
-    printf("\t%d = Invalid Device Handle or Missing Device Handle\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_INVALID_DEVICE_HANDLE));
-    printf("\t%d = Operation Failure\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_FAILURE));
-    printf("\t%d = Operation not supported\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_NOT_SUPPORTED));
-    printf("\t%d = Operation Failed and was still in progress \n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_STILL_IN_PROGRESS));
-    printf("\t%d = Operation Aborted\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_ABORTED));
-    printf("\t%d = Operation Failed for Bad Parameter in the log \n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_BAD_PARAMETER));
-    printf("\t%d = Operation had Memory Failures\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_MEMORY_FAILURE));
-    printf("\t%d = Operation Failed for Invaild Lengths in the log\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_INVALID_LENGTH));
-    printf("\t%d = File Path Not Found\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_PATH_NOT_FOUND));
-    printf("\t%d = Cannot Open File\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_CANNOT_OPEN_FILE));
-    printf("\t%d = File Already Exists\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_FILE_ALREADY_EXISTS));
-    printf("\t%d = Not Valid for this parser\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_FILE_NOT_VALID));
-    printf("\t%d = Validation Failed\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_VALIDATION_FAILURE));
-    printf("\t%d = Error in Header and Footer validation\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_STRIP_HDR_FOOTER_FAILURE));
-    printf("\t%d = Parsing Failure\n", static_cast<int>(eUtilExitCodes::UTIL_EXIT_PARSE_FAILURE));
-    printf("\tAnything else = unknown error\n\n");
-
+    std::cout << "\tGeneric/Common error codes\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_NO_ERROR) << " = No Error Found\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_ERROR_IN_COMMAND_LINE) << " = Error in command line options\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_INVALID_DEVICE_HANDLE) << " = Invalid Device Handle or Missing Device Handle\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_FAILURE) << " = Operation Failure\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_NOT_SUPPORTED) << " = Operation not supported\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_STILL_IN_PROGRESS) << " = Operation Failed and was still in progress \n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_ABORTED) << " = Operation Aborted\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_BAD_PARAMETER) << " = Operation Failed for Bad Parameter in the log \n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_MEMORY_FAILURE) << " = Operation had Memory Failures\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_OPERATION_INVALID_LENGTH) << " = Operation Failed for Invaild Lengths in the log\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_PATH_NOT_FOUND) << " = File Path Not Found\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_CANNOT_OPEN_FILE) << " = Cannot Open File\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_FILE_ALREADY_EXISTS) << " = File Already Exists\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_FILE_NOT_VALID) << " = Not Valid for this parser\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_VALIDATION_FAILURE) << " = Validation Failed\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_STRIP_HDR_FOOTER_FAILURE) << " = Error in Header and Footer validation\n";
+    std::cout << "\t" << static_cast<int>(eUtilExitCodes::UTIL_EXIT_PARSE_FAILURE) << " = Parsing Failure\n";
+    std::cout << "\tAnything else = unknown error\n\n" << std::flush;
 }
 //-----------------------------------------------------------------------------
 //
@@ -209,15 +216,15 @@ void print_SeaChest_Util_Exit_Codes(void)
 //-----------------------------------------------------------------------------
 void print_Verbose_Help(bool shortHelp)
 {
-    printf("\t-%c [0-4], --%s [0 | 1 | 2 | 3 | 4]\n", VERBOSE_SHORT_OPT, VERBOSE_LONG_OPT_STRING);
+    std::cout << "\t-" << VERBOSE_SHORT_OPT << " [0-4], --" << VERBOSE_LONG_OPT_STRING << " [0 | 1 | 2 | 3 | 4]\n";
     if (!shortHelp)
     {
-        printf("\t\tShow verbose information. Verbosity levels are:\n");
-        printf("\t\t0 - quiet\n");
-        printf("\t\t1 - default\n");
-        printf("\t\t2 - command descriptions\n");
-        printf("\t\t3 - command descriptions and values\n");
-        printf("\t\tExample: -v 3 or --verbose 3\n\n");
+        std::cout << "\t\tShow verbose information. Verbosity levels are:\n";
+        std::cout << "\t\t0 - quiet\n";
+        std::cout << "\t\t1 - default\n";
+        std::cout << "\t\t2 - command descriptions\n";
+        std::cout << "\t\t3 - command descriptions and values\n";
+        std::cout << "\t\tExample: -v 3 or --verbose 3\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -236,10 +243,10 @@ void print_Verbose_Help(bool shortHelp)
 //-----------------------------------------------------------------------------
 void print_Version_Help(bool shortHelp, const char *utilName)
 {
-    printf("\t-%c, --%s\n", VERSION_SHORT_OPT, VERSION_LONG_OPT_STRING);
+    std::cout << "\t-" << VERSION_SHORT_OPT << ", --" << VERSION_LONG_OPT_STRING << "\n";
     if (!shortHelp)
     {
-        printf("\t\tShow %s version and copyright information & exit\n\n", utilName);
+        std::cout << "\t\tShow " << (utilName != nullptr ? utilName : "") << " version and copyright information & exit\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -257,10 +264,10 @@ void print_Version_Help(bool shortHelp, const char *utilName)
 //-----------------------------------------------------------------------------
 void print_License_Help(bool shortHelp)
 {
-    printf("\t--%s\n", LICENSE_LONG_OPT_STRING);
+    std::cout << "\t--" << LICENSE_LONG_OPT_STRING << "\n";
     if (!shortHelp)
     {
-        printf("\t\tDisplay the Seagate End User License Agreement (EULA).\n\n");
+        std::cout << "\t\tDisplay the Seagate End User License Agreement (EULA).\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -278,11 +285,11 @@ void print_License_Help(bool shortHelp)
 //-----------------------------------------------------------------------------
 void print_Echo_Command_Line_Help(bool shortHelp)
 {
-    printf("\t--%s\n", ECHO_COMMAND_LINE_LONG_OPT_STRING);
+    std::cout << "\t--" << ECHO_COMMAND_LINE_LONG_OPT_STRING << "\n";
     if (!shortHelp)
     {
-        printf("\t\tShows the command line above the banner in the statndard ouput.\n");
-        printf("\t\tUseful when saving output to logs\n\n");
+        std::cout << "\t\tShows the command line above the banner in the statndard ouput.\n";
+        std::cout << "\t\tUseful when saving output to logs\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -300,10 +307,10 @@ void print_Echo_Command_Line_Help(bool shortHelp)
 //-----------------------------------------------------------------------------
 void print_Help_Help(bool shortHelp)
 {
-    printf("\t-%c, --%s\n", HELP_SHORT_OPT, HELP_LONG_OPT_STRING);
+    std::cout << "\t-" << HELP_SHORT_OPT << ", --" << HELP_LONG_OPT_STRING << "\n";
     if (!shortHelp)
     {
-        printf("\t\tShow utility options and example usage (this output you see now)\n\n");
+        std::cout << "\t\tShow utility options and example usage (this output you see now)\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -322,13 +329,13 @@ void print_Help_Help(bool shortHelp)
 //-----------------------------------------------------------------------------
 void print_OutputPath_Help(bool shortHelp)
 {
-    printf("\t--%s [folder]\n", PATH_LONG_OPT_STRING);
+    std::cout << "\t--" << PATH_LONG_OPT_STRING << " [folder]\n";
     if (!shortHelp)
     {
-        printf("\t\tTo set a path to the folder where all logs should be created.\n");
-        printf("\t\tThe directory/folder must already exist with write permissions\n");
-        printf("\t\tIf this option is not used, logs are created in the current\n");
-        printf("\t\tworking folder\n\n");
+        std::cout << "\t\tTo set a path to the folder where all logs should be created.\n";
+        std::cout << "\t\tThe directory/folder must already exist with write permissions\n";
+        std::cout << "\t\tIf this option is not used, logs are created in the current\n";
+        std::cout << "\t\tworking folder\n\n";
     }
 }
 //-----------------------------------------------------------------------------
@@ -347,12 +354,12 @@ void print_OutputPath_Help(bool shortHelp)
 //-----------------------------------------------------------------------------
 void print_OutputFile_Help(bool shortHelp)
 {
-    printf("\t--%s [file] \n", OUTPUTLOG_LONG_OPT_STRING);
+    std::cout << "\t--" << OUTPUTLOG_LONG_OPT_STRING << " [file] \n";
     if (!shortHelp)
     {
-        printf("\t\tTo set a name of the output file being generated.\n");
-        printf("\t\tThis option will overwrite the file if it exists.\n");
-        printf("\t\tIf no %s given then data will be printed to the screen.\n\n", OUTPUTLOG_LONG_OPT_STRING);
+        std::cout << "\t\tTo set a name of the output file being generated.\n";
+        std::cout << "\t\tThis option will overwrite the file if it exists.\n";
+        std::cout << "\t\tIf no " << OUTPUTLOG_LONG_OPT_STRING << " given then data will be printed to the screen.\n\n";
     }
 }
 
@@ -363,7 +370,7 @@ void print_OutputFile_Help(bool shortHelp)
 //! \brief   Description:  This function prints out the information about the utility's exit codes (common exit codes only)
 //
 //  Entry:
-//
+
 //  Exit:
 //!   \return VOID
 //
@@ -462,7 +469,7 @@ void print_Scsi_Log_Pages()
 	std::cout << "\t\t\t" << SCSI_LOG_PAGES_FORMAT_STATUS << ", " << SCSI_LOG_PAGES_INFORMATIONAL_EXCEPTIONS << ", " << SCSI_LOG_PAGES_LOGICAL_BLOCK_PROVISIONING << std::endl;
 	std::cout << "\t\t\t" << SCSI_LOG_PAGES_NON_MEDIUM_ERROR << ", " << SCSI_LOG_PAGES_PENDING_DEFECTS << ", " << SCSI_LOG_PAGES_POWER_CONDITIONS <<  std::endl;
 	std::cout << "\t\t\t" << SCSI_LOG_PAGES_PROTOCOL_PAGE << ", "  << SCSI_LOG_PAGES_DST_LOG_PAGE << SCSI_LOG_PAGES_SOLID_STATE_MEDIA << std::endl;
-	std::cout << "\t\t\t" << SCSI_LOG_PAGES_START_STOP_CYCLE_PAGE << ", "  SCSI_LOG_PAGES_SUPPORTED_LOG_PAGES_AND_SUBPAGES << ", " << SCSI_LOG_PAGES_SUPPORTED_LOG_PAGES << std::endl;
+	std::cout << "\t\t\t" << SCSI_LOG_PAGES_START_STOP_CYCLE_PAGE << ", " << SCSI_LOG_PAGES_SUPPORTED_LOG_PAGES_AND_SUBPAGES << ", " << SCSI_LOG_PAGES_SUPPORTED_LOG_PAGES << std::endl;
 	std::cout << "\t\t\t" << SCSI_LOG_PAGES_TEMPERATURE_LOG_PAGE << ", "<< SCSI_LOG_PAGES_UTILIZATION <<  ", " << SCSI_LOG_PAGES_ZONED_DEVICE_STAT << std::endl;
 
 }
