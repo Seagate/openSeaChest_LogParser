@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 env:
   # Path to the solution file relative to the root of the project.
-  SOLUTION_FILE_PATH: Make/VS.2019/openSeaChest_LogParser/openSeaChest_LogParser.sln
+  SOLUTION_FILE_PATH: Make/VS.2019/openSeaChest_LogParser/openSeaChest_LogParser
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true' # Set at the workflow level
 
   # Configuration type to build.
