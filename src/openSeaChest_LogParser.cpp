@@ -463,8 +463,8 @@ int32_t main(int argc, char *argv[])
     }
 #if defined BUILD_FARM_ONLY 
 #else
-	if (INPUT_LOG_TYPE_FLAG == eLogTypes::LOG_TYPE_UNKNOWN && INPUT_LOG_FILE_FLAG
-        || INPUT_LOG_FILE_FOUND_FLAG != eUtilExitCodes::UTIL_EXIT_NO_ERROR)
+	if (INPUT_LOG_TYPE_FLAG == eLogTypes::LOG_TYPE_UNKNOWN && (INPUT_LOG_FILE_FLAG
+        || INPUT_LOG_FILE_FOUND_FLAG != eUtilExitCodes::UTIL_EXIT_NO_ERROR))
 	{
         std::cout << std::endl;
         std::cout << "\t ******   Missing or unable to find the Input Log ****** " << std::endl;
