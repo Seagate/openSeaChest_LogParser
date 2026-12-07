@@ -278,7 +278,7 @@ int32_t main(int argc, char *argv[])
                 }
 #endif
 
-#if defined (INCLUDE_POWER_CONDITION_LOG)S
+#if defined (INCLUDE_POWER_CONDITION_LOG)
 				if (strcmp(optarg, LOG_TYPE_STRING_POWER_CONDITION_LOG) == 0 ||
                     strcmp(optarg, LOG_TYPE_STRING_POWER_CONDITION) == 0 )
 				{
