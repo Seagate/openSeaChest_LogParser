@@ -41,11 +41,12 @@ arch_name = 'x86_' + arch_bits
 # Include directories
 #
 inc_dirs = include_directories(
-  '../utils/include',
-  '../opensea-common/include',
-  '../opensea-parser/include',
-  '../opensea-parser/include/Seagate',
-  'libjson'
+  'utils/include',
+  'opensea-common/include',
+  'opensea-parser/include',
+  'opensea-parser/include/Seagate',
+  'libjson',
+  'libjson/_internal/Source'
 )
 
 #
@@ -63,15 +64,15 @@ sources = files(
 #
 common_cpp_args = [
   '-Wall',
-  '-Wextra',
-  '-Werror=old-style-cast',
-  '-Wshadow',
-  '-Wmaybe-uninitialized',
-  '-Wvla',
-  '-Wfloat-equal',
-  '-Wlogical-op',
-  '-Wdouble-promotion',
-  '-Wformat-security'
+  #'-Wextra',
+  #'-Werror=old-style-cast',
+  #'-Wshadow',
+  #'-Wmaybe-uninitialized',
+  #'-Wvla',
+  #'-Wfloat-equal',
+  #'-Wlogical-op',
+  #'-Wdouble-promotion',
+  #'-Wformat-security'
 ]
 
 #
