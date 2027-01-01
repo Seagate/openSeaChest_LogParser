@@ -110,10 +110,10 @@ jobs:
           $latestRelease = Invoke-WebRequest -Headers $headers
           'https://api.github.com/repos/llvm/llvm-project/releases/latest'
 
-          $releaseData = $latestRelease.Content | ConvertFrom-Json
-
-          $assets = $releaseData.assets | Where-Object { $_.name -like
-          "*win64.exe" }
+          #$releaseData = $latestRelease.Content | ConvertFrom-Json
+          #
+          #$assets = $releaseData.assets | Where-Object { $_.name -like
+          #"*win64.exe" }
 
 
           if ($assets) {
