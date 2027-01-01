@@ -514,7 +514,8 @@ jobs:
         #    vm_release: "",
         #    vm_arch: "aarch64",
         #  }
-    outputs: #where hashes need to be stored for slsa provenance
+    outputs: 
+      #where hashes need to be stored for slsa provenance
       #NOTE: Only doing this for builds with "publish_release: true"
       #format is hash-${{release_name}} for the zipped packages
       #
