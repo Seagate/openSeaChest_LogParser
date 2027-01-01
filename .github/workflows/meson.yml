@@ -79,7 +79,7 @@ jobs:
             release_extension: .tar.xz
             archive_command: tar cvfJ
             
-    outputs: null
+    #outputs: null
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         continue-on-error: true
